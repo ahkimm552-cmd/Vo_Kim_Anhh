@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Võ Kim Anh | Hành Trình Học Tập & Ước Mơ Tương Lai</title>
+    <style>
+        /* --- BIẾN GIAO DIỆN & MÀU SẮC (UI SYSTEM) --- */
+        :root {
+            --bg-color: #fafaf9;
+            --text-color: #1c1917;
+            --card-bg: #ffffff;
+            --primary-color: #0f766e;   /* Xanh ngọc trầm - tạo cảm giác chân thành, tri thức */
+            --accent-color: #d97706;    /* Vàng hổ phách - tạo điểm nhấn ấm áp */
+            --secondary-color: #57534e;
+            --border-color: #e7e5e4;
+            --soft-bg: #f0fdfa;
+            --shadow: 0 4px 14px rgba(28, 25, 23, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f5f5f4;
+            --card-bg: #1c1917;
+            --primary-color: #2dd4bf;
+            --accent-color: #fbbf24;
+            --secondary-color: #a8a29e;
+            --border-color: #292524;
+            --soft-bg: rgba(45, 212, 191, 0.1);
+            --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG --- */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.9rem 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.3rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-btn {
+            background: var(--soft-bg);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.82rem;
+        }
+
+        /* --- BỐ CỤC CHUNG --- */
+        section {
+            padding: 3.5rem 8%;
+            max-width: 1080px;
+            margin: auto;
+        }
+
+        .section-header {
+            margin-bottom: 1.6rem;
+        }
+
+        .section-header span {
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            margin-top: 0.2rem;
+        }
+
+        /* --- PHẦN MỞ ĐẦU (HERO) --- */
+        .hero {
+            padding: 4.5rem 8% 3rem;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--soft-bg);
+            color: var(--primary-color);
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--secondary-color);
+            font-size: 1.05rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .avatar-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 0.7rem 1.4rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- MÔN HỌC YÊU THÍCH (TABS TƯƠNG TÁC) --- */
+        .tabs {
+            display: flex;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .tab-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* --- SỞ TRƯỜNG & SỞ ĐOẢN (2 CỘT SO SÁNH) --- */
+        .sw-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow);
+        }
+
+        .strength-card {
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .weakness-card {
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .list-clean {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .list-clean li {
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .list-clean li:last-child {
+            border-bottom: none;
+        }
+
+        /* --- THÀNH TÍCH HỌC TẬP --- */
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.3rem;
+        }
+
+        .tag-year {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            background: var(--soft-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.6rem;
+        }
+
+        /* --- ƯỚC MƠ TƯƠNG LAI --- */
+        .dream-box {
+            background: var(--card-bg);
+            border-left: 5px solid var(--primary-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.4rem;
+        }
+
+        .step-box {
+            background: var(--bg-color);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .step-box strong {
+            color: var(--primary-color);
+            display: block;
